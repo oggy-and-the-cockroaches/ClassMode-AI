@@ -6,13 +6,14 @@
     <title>ClassMode AI — OS-Level Classroom &amp; Exam Co-Pilot</title>
     <style>
       :root {
-        --bg: #0b1120;
-        --surface: #131c31;
-        --surface-alt: #18233d;
-        --border: #263452;
+        --bg: #070b14;
+        --surface: #10182b;
+        --surface-alt: #16213a;
+        --border: rgba(148, 163, 184, 0.16);
         --amber: #f59e0b;
         --cyan: #38bdf8;
         --emerald: #10b981;
+        --rose: #f43f5e;
         --text: #f8fafc;
         --muted: #94a3b8;
         --light: #cbd5e1;
@@ -22,23 +23,121 @@
         box-sizing: border-box;
       }
 
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
         margin: 0;
         font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
         background: var(--bg);
         color: var(--text);
         line-height: 1.65;
+        overflow-x: hidden;
+      }
+
+      /* Ambient background glow */
+      .bg-glow {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background:
+          radial-gradient(600px circle at 15% 12%, rgba(245, 158, 11, 0.10), transparent 60%),
+          radial-gradient(650px circle at 85% 22%, rgba(56, 189, 248, 0.10), transparent 60%),
+          radial-gradient(500px circle at 50% 85%, rgba(16, 185, 129, 0.07), transparent 60%);
+      }
+
+      /* Sticky Glass Navbar */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        backdrop-filter: blur(14px);
+        background: rgba(7, 11, 20, 0.78);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 14px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 1.08rem;
+        letter-spacing: -0.01em;
+      }
+
+      .brand-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--amber);
+        box-shadow: 0 0 12px var(--amber);
+        animation: pulseGlow 2.2s infinite ease-in-out;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 22px;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.18s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      @media (max-width: 720px) {
+        .nav-links {
+          display: none;
+        }
       }
 
       .container {
-        max-width: 980px;
+        position: relative;
+        z-index: 1;
+        max-width: 1120px;
         margin: 0 auto;
-        padding: 48px 24px 72px;
+        padding: 44px 24px 80px;
+      }
+
+      /* Hero Split */
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.85fr;
+        gap: 44px;
+        align-items: center;
+        padding: 28px 0 64px;
+      }
+
+      @media (max-width: 880px) {
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
       }
 
       .eyebrow {
-        display: inline-block;
-        padding: 5px 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
         border-radius: 999px;
         font-size: 12px;
         font-weight: 700;
@@ -47,69 +146,201 @@
         background: rgba(245, 158, 11, 0.12);
         border: 1px solid rgba(245, 158, 11, 0.35);
         margin-bottom: 18px;
+        animation: fadeUp 0.6s ease both;
       }
 
       h1 {
-        margin: 0 0 12px;
-        font-size: clamp(2.2rem, 5vw, 3.4rem);
-        line-height: 1.12;
-        letter-spacing: -0.02em;
+        margin: 0 0 14px;
+        font-size: clamp(2.5rem, 5vw, 3.8rem);
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+        background: linear-gradient(135deg, #ffffff 30%, #38bdf8 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: fadeUp 0.7s 0.08s ease both;
       }
 
       .subtitle {
-        font-size: 1.2rem;
-        color: var(--cyan);
+        font-size: 1.18rem;
+        color: var(--light);
         margin: 0 0 28px;
-        max-width: 760px;
+        max-width: 580px;
+        animation: fadeUp 0.7s 0.16s ease both;
       }
 
       .cta-row {
         display: flex;
         flex-wrap: wrap;
         gap: 14px;
-        margin-bottom: 44px;
+        animation: fadeUp 0.7s 0.24s ease both;
       }
 
       .btn {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        padding: 13px 22px;
-        border-radius: 10px;
+        gap: 9px;
+        padding: 14px 24px;
+        border-radius: 12px;
         font-size: 15px;
         font-weight: 700;
         text-decoration: none;
-        transition: transform 0.12s ease, opacity 0.12s ease;
+        cursor: pointer;
+        border: none;
+        font-family: inherit;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
       }
 
       .btn:hover {
-        transform: translateY(-1px);
-        opacity: 0.94;
+        transform: translateY(-2px);
       }
 
       .btn-ppt {
-        background: var(--amber);
-        color: #0b1120;
+        background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        color: #070b14;
+        box-shadow: 0 8px 26px rgba(245, 158, 11, 0.28);
+      }
+
+      .btn-ppt:hover {
+        box-shadow: 0 12px 32px rgba(245, 158, 11, 0.42);
       }
 
       .btn-repo {
-        background: var(--surface-alt);
+        background: rgba(22, 33, 58, 0.9);
         color: var(--text);
         border: 1px solid var(--border);
       }
 
-      .section {
-        background: var(--surface);
+      .btn-repo:hover {
+        border-color: var(--cyan);
+        box-shadow: 0 8px 24px rgba(56, 189, 248, 0.16);
+      }
+
+      /* Floating iQOO Phone Mockup */
+      .phone-wrap {
+        animation: fadeUp 0.8s 0.2s ease both;
+      }
+
+      .phone-mockup {
+        background: linear-gradient(180deg, #0d1424 0%, #090e1a 100%);
+        border: 2px solid rgba(148, 163, 184, 0.24);
+        border-radius: 32px;
+        padding: 20px;
+        max-width: 340px;
+        margin: 0 auto;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(56, 189, 248, 0.08);
+        animation: floatPhone 5s ease-in-out infinite;
+      }
+
+      .phone-notch {
+        width: 78px;
+        height: 8px;
+        border-radius: 99px;
+        background: rgba(148, 163, 184, 0.25);
+        margin: 0 auto 14px;
+      }
+
+      .phone-os-label {
+        text-align: center;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+
+      .tile-card {
+        background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        color: #070b14;
+        border-radius: 14px;
+        padding: 13px 15px;
+        margin-bottom: 12px;
+      }
+
+      .tile-card strong {
+        display: block;
+        font-size: 14px;
+      }
+
+      .tile-card span {
+        font-size: 11.5px;
+        font-weight: 600;
+      }
+
+      .pill-card {
+        background: var(--surface-alt);
+        border: 1.5px solid var(--cyan);
+        border-radius: 14px;
+        padding: 12px 14px;
+        margin-bottom: 12px;
+      }
+
+      .pill-card small {
+        display: block;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--cyan);
+        letter-spacing: 0.06em;
+        margin-bottom: 6px;
+      }
+
+      .pill-actions {
+        display: flex;
+        gap: 8px;
+        font-size: 11.5px;
+        font-weight: 700;
+      }
+
+      .pill-chip {
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: rgba(56, 189, 248, 0.16);
+        color: var(--text);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+      }
+
+      .summary-card {
+        background: rgba(16, 24, 43, 0.9);
         border: 1px solid var(--border);
         border-radius: 14px;
-        padding: 26px 28px;
-        margin-bottom: 22px;
+        padding: 13px 14px;
+        font-size: 12px;
+        color: var(--light);
+      }
+
+      .summary-card strong {
+        display: block;
+        font-size: 11px;
+        color: var(--emerald);
+        letter-spacing: 0.06em;
+        margin-bottom: 6px;
+      }
+
+      /* Sections */
+      .section {
+        background: rgba(16, 24, 43, 0.85);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 30px 32px;
+        margin-bottom: 24px;
+        transition: border-color 0.25s ease, transform 0.25s ease;
+      }
+
+      .section:hover {
+        border-color: rgba(56, 189, 248, 0.35);
+      }
+
+      .section-tag {
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--amber);
+        margin-bottom: 6px;
+        display: block;
       }
 
       .section h2 {
-        margin: 0 0 12px;
-        font-size: 1.25rem;
-        color: var(--amber);
+        margin: 0 0 14px;
+        font-size: 1.45rem;
       }
 
       .section p {
@@ -117,39 +348,40 @@
         color: var(--light);
       }
 
-      .section p:last-child {
-        margin-bottom: 0;
-      }
-
       .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
         gap: 16px;
-        margin-top: 14px;
+        margin-top: 16px;
       }
 
       .card {
         background: var(--surface-alt);
         border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 16px 18px;
+        border-radius: 14px;
+        padding: 18px;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(245, 158, 11, 0.45);
       }
 
       .card h3 {
         margin: 0 0 8px;
-        font-size: 1rem;
+        font-size: 1.02rem;
         color: var(--cyan);
       }
 
-      .card p,
-      .card li {
+      .card p {
         margin: 0;
-        font-size: 0.95rem;
+        font-size: 0.93rem;
         color: var(--light);
       }
 
       ul {
-        margin: 8px 0 0;
+        margin: 10px 0 0;
         padding-left: 20px;
         color: var(--light);
       }
@@ -162,9 +394,168 @@
         color: var(--text);
       }
 
+      /* Scroll Reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* PPT Modal Viewer */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(3, 6, 14, 0.85);
+        backdrop-filter: blur(10px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+        animation: fadeIn 0.2s ease;
+      }
+
+      .modal-box {
+        width: 100%;
+        max-width: 960px;
+        background: #0f172a;
+        border: 1px solid rgba(245, 158, 11, 0.45);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
+      }
+
+      .modal-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 20px;
+        background: #090e1c;
+        border-bottom: 1px solid var(--border);
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .modal-title {
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--amber);
+      }
+
+      .modal-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .mini-btn {
+        padding: 7px 13px;
+        border-radius: 8px;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--text);
+        text-decoration: none;
+        font-family: inherit;
+      }
+
+      .mini-btn-amber {
+        background: var(--amber);
+        color: #070b14;
+        border-color: var(--amber);
+      }
+
+      .slide-stage {
+        padding: 32px;
+        min-height: 410px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-left: 6px solid var(--amber);
+      }
+
+      .slide-eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--amber);
+        margin-bottom: 8px;
+      }
+
+      .slide-heading {
+        font-size: clamp(1.5rem, 3vw, 2.1rem);
+        font-weight: 800;
+        margin: 0 0 18px;
+      }
+
+      .slide-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+      }
+
+      .slide-card {
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 12px;
+        padding: 16px;
+      }
+
+      .slide-card h4 {
+        margin: 0 0 6px;
+        color: var(--cyan);
+        font-size: 15px;
+      }
+
+      .slide-card p {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--light);
+      }
+
+      .modal-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 20px;
+        background: #090e1c;
+        border-top: 1px solid var(--border);
+      }
+
+      .dots {
+        display: flex;
+        gap: 8px;
+      }
+
+      .dot-ind {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #334155;
+        cursor: pointer;
+        border: none;
+        padding: 0;
+      }
+
+      .dot-ind.active {
+        background: var(--amber);
+        transform: scale(1.2);
+      }
+
       footer {
-        margin-top: 36px;
-        padding-top: 20px;
+        margin-top: 40px;
+        padding-top: 22px;
         border-top: 1px solid var(--border);
         color: var(--muted);
         font-size: 0.9rem;
@@ -173,118 +564,166 @@
         flex-wrap: wrap;
         gap: 10px;
       }
+
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      @keyframes floatPhone {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-9px); }
+      }
+
+      @keyframes pulseGlow {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.55; transform: scale(1.25); }
+      }
     </style>
   </head>
   <body>
-    <main class="container">
-      <span class="eyebrow">iQOO HACKATHON &bull; SMART EDUCATION</span>
-      <h1>ClassMode AI</h1>
-      <p class="subtitle">
-        An OS-level smartphone feature that turns every iQOO phone into an end-to-end
-        Offline + Online Classroom &amp; Exam Co-Pilot.
-      </p>
+    <div class="bg-glow"></div>
 
-      <div class="cta-row">
-        <a
-          class="btn btn-ppt"
-          href="https://github.com/oggy-and-the-cockroaches/ClassMode-AI/raw/main/docs/ClassMode_AI_iQOO_Hackathon.pptx"
-        >
-          Access Pitch Deck (PPT)
-        </a>
-        <a
-          class="btn btn-repo"
-          href="https://github.com/oggy-and-the-cockroaches/ClassMode-AI"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View Project Files (GitHub)
-        </a>
+    <header class="navbar">
+      <div class="nav-inner">
+        <div class="nav-brand">
+          <span class="brand-dot"></span>
+          <span>ClassMode AI</span>
+        </div>
+        <nav class="nav-links">
+          <a href="#problem">Problem</a>
+          <a href="#features">Features</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#impact">Execution</a>
+        </nav>
       </div>
+    </header>
 
-      <section class="section">
-        <h2>1. The Problem &amp; Who Has It</h2>
+    <main class="container">
+      <section class="hero">
+        <div>
+          <span class="eyebrow">iQOO HACKATHON &bull; SMART EDUCATION</span>
+          <h1>ClassMode AI</h1>
+          <p class="subtitle">
+            An OS-level smartphone feature that turns every iQOO phone into an
+            <strong>Offline + Online Classroom &amp; Exam Co-Pilot</strong> &mdash; triggered from
+            Android Quick Settings &amp; a Floating Smart Pill.
+          </p>
+          <div class="cta-row">
+            <button class="btn btn-ppt" id="openPptBtn" type="button">
+              Access Pitch Deck (PPT)
+            </button>
+            <a
+              class="btn btn-repo"
+              href="https://github.com/oggy-and-the-cockroaches/ClassMode-AI"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Project Files
+            </a>
+          </div>
+        </div>
+
+        <div class="phone-wrap">
+          <div class="phone-mockup">
+            <div class="phone-notch"></div>
+            <div class="phone-os-label">iQOO OS &bull; CLASSMODE ACTIVE</div>
+            <div class="tile-card">
+              <strong>&#9889; ClassMode AI: ON</strong>
+              <span>DND Active &bull; Mic + Board OCR</span>
+            </div>
+            <div class="pill-card">
+              <small>FLOATING SMART PILL</small>
+              <div class="pill-actions">
+                <span class="pill-chip">Catch Me Up</span>
+                <span class="pill-chip">Mark Confusion</span>
+              </div>
+            </div>
+            <div class="summary-card">
+              <strong>LIVE OFFICE KIT SYNC</strong>
+              &bull; Hinglish &rarr; Clean Topic Notes<br />
+              &bull; 2-Question Concept Check<br />
+              &bull; Adaptive Exam Timetable Updated
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="problem">
+        <span class="section-tag">01 &bull; THE PROBLEM</span>
+        <h2>Why Standalone EdTech Apps Fail in Real Classrooms</h2>
         <p>
-          Millions of Indian college and competitive-exam students juggle <strong>offline classrooms</strong>,
-          <strong>online lectures</strong> (Zoom, Google Meet, YouTube), and scattered syllabus PDFs.
+          Millions of Indian college and competitive-exam students attend <strong>both offline classrooms</strong>
+          and <strong>online lectures</strong> (Zoom, Google Meet, YouTube) alongside scattered syllabus PDFs.
         </p>
         <p>
-          In offline classes, students hesitate to ask doubts aloud and miss key points while copying fast
-          whiteboards. In online classes, they zone out or drown in 2-hour recordings. Before exams, they have
-          no unified way to turn raw lectures and PDFs into a personalized study schedule and active revision.
+          In offline classes, students miss points copying fast whiteboards and hesitate to ask doubts aloud.
+          In online classes, they zone out in 2-hour videos. Before exams, they have no unified way to turn
+          lectures and PDFs into a personalized study plan and active revision.
         </p>
       </section>
 
-      <section class="section">
-        <h2>2. What ClassMode AI Does (OS Feature, Not Just an App)</h2>
-        <p>
-          Triggered directly from Android&apos;s <strong>Quick Settings Tile</strong> and a
-          <strong>Floating Smart Pill</strong>, ClassMode AI works across every classroom format:
-        </p>
+      <section class="section reveal" id="features">
+        <span class="section-tag">02 &bull; HOW IT WORKS</span>
+        <h2>One OS-Level Flow: Classroom Capture to Exam Mastery</h2>
         <div class="grid">
           <div class="card">
             <h3>Offline Class Mode</h3>
             <p>
-              1-tap Quick Settings toggle enables Focus/DND, records Hinglish/regional room audio,
-              snaps whiteboards via on-device OCR, lets students tap <em>&ldquo;Mark Confusion&rdquo;</em>
-              discreetly, and builds structured topic notes.
+              1-tap Quick Settings Tile enables Focus/DND, records Hinglish/regional audio, snaps whiteboards
+              via on-device OCR, and lets students tap <em>&ldquo;Mark Confusion&rdquo;</em> discreetly.
             </p>
           </div>
           <div class="card">
             <h3>Online Class Overlay</h3>
             <p>
-              Floats over Zoom, Google Meet, or YouTube&mdash;capturing internal audio and slides via
-              <code>MediaProjection</code> to deliver instant <em>&ldquo;Catch Me Up&rdquo;</em> summaries
-              and 2-question concept checks without switching apps.
+              Floating Smart Pill over Zoom, Meet, or YouTube captures system audio &amp; slides for instant
+              <em>&ldquo;Catch Me Up&rdquo;</em> summaries and 2-question active recall checks.
             </p>
           </div>
           <div class="card">
-            <h3>Syllabus RAG &amp; Exam Scheduler</h3>
+            <h3>Syllabus RAG &amp; Scheduler</h3>
             <p>
-              Indexes all captured class notes and uploaded PDFs into a unified RAG knowledge base.
-              An Exam Scheduler Agent reads exam dates plus topics marked <em>&ldquo;Confused&rdquo;</em>
-              to build an adaptive daily timetable with OS focus alerts.
+              Unifies class notes and uploaded PDFs into a RAG knowledge base. An Exam Scheduler Agent
+              prioritizes <em>&ldquo;Confused&rdquo;</em> topics into an adaptive daily timetable.
             </p>
           </div>
           <div class="card">
-            <h3>Grounded AI Exam Tutor &amp; Office Kit</h3>
+            <h3>AI Tutor &amp; Office Kit</h3>
             <p>
-              Teaches weak topics in ELI5 / Hinglish / Standard modes with oral and MCQ drills grounded
-              strictly in the student&apos;s own classes and PDFs, syncing live to their laptop via
-              <strong>iQOO Office Kit</strong>.
+              Teaches weak topics in ELI5 / Hinglish modes with oral &amp; MCQ drills grounded strictly in
+              the student&apos;s own notes, synced live to laptop via <strong>iQOO Office Kit</strong>.
             </p>
           </div>
         </div>
       </section>
 
-      <section class="section">
-        <h2>3. Phone-First Hardware &amp; OS Capabilities</h2>
+      <section class="section reveal" id="architecture">
+        <span class="section-tag">03 &bull; ARCHITECTURE &amp; HARDWARE</span>
+        <h2>Phone-First OS Integration + Hybrid On-Device &amp; Cloud AI</h2>
         <ul>
-          <li><strong>Camera:</strong> Captures physical whiteboards, handwritten notes, and exam date-sheets.</li>
-          <li><strong>Voice &amp; System Audio:</strong> Records offline room audio (Mic), online lecture audio (<code>MediaProjection</code>), and powers oral exam drills.</li>
-          <li><strong>OS &amp; Sensors:</strong> Uses Android Quick Settings <code>TileService</code>, <code>SYSTEM_ALERT_WINDOW</code> Floating Pill, DND/Focus mode, and discreet tap triggers.</li>
-          <li><strong>On-Device + Cloud AI:</strong> Google ML Kit / TFLite for local offline OCR &amp; triggers on the iQOO Snapdragon NPU, paired with Cloud Multimodal AI + RAG agents.</li>
+          <li><strong>Mobile OS Layer (<code>android/</code>):</strong> Native Kotlin + Jetpack Compose, Quick Settings <code>TileService</code>, <code>SYSTEM_ALERT_WINDOW</code> Floating Pill, <code>MediaProjection</code>, Camera, Mic, and on-device Google ML Kit OCR on the iQOO Snapdragon NPU.</li>
+          <li><strong>AI &amp; RAG Backend (<code>backend/</code>):</strong> Python FastAPI, Multimodal AI (OpenRouter), PyMuPDF (<code>fitz</code>) + TF-IDF Syllabus RAG, SQLite persistence, and WebSockets.</li>
+          <li><strong>iQOO Office Kit Companion (<code>office-kit-web/</code>):</strong> React + Vite real-time laptop dashboard for reviewing synced notes, confusion marks, schedules, and drills.</li>
         </ul>
       </section>
 
-      <section class="section">
-        <h2>4. Architecture &amp; Tech Stack</h2>
-        <ul>
-          <li><strong>Mobile OS Layer (<code>android/</code>):</strong> Native Android (Kotlin + Jetpack Compose), <code>TileService</code>, <code>FloatingPillService</code>, Google ML Kit Text Recognition, OkHttp.</li>
-          <li><strong>AI &amp; RAG Backend (<code>backend/</code>):</strong> Python FastAPI, Multimodal AI (OpenRouter), PyMuPDF (<code>fitz</code>) + TF-IDF Syllabus RAG, SQLite, WebSockets, <code>pytest</code>.</li>
-          <li><strong>iQOO Office Kit Companion (<code>office-kit-web/</code>):</strong> React + Vite real-time laptop companion dashboard synced over WebSockets.</li>
-        </ul>
-      </section>
-
-      <section class="section">
-        <h2>5. 30-Hour Hackathon Execution &amp; Impact</h2>
+      <section class="section reveal" id="impact">
+        <span class="section-tag">04 &bull; 30-HOUR BUILD &amp; IMPACT</span>
+        <h2>Built for Real Student Impact</h2>
         <p>
-          Built for a 3-person team in 30 hours: <strong>Member 1</strong> (Android OS Tile, Floating Pill &amp; Compose UI),
+          Designed for a 30-hour, 3-person build: <strong>Member 1</strong> (Android OS Tile, Floating Pill &amp; Compose UI),
           <strong>Member 2</strong> (FastAPI, PyMuPDF RAG, Summarizer, Scheduler &amp; Tutor Agents), and
-          <strong>Member 3</strong> (On-Device ML Kit OCR, WebSocket Office Kit sync &amp; demo polish).
+          <strong>Member 3</strong> (On-Device ML Kit OCR, WebSocket Office Kit sync &amp; demo).
         </p>
         <p>
           By supporting Hinglish/regional classrooms, ELI5 explanations, and zero-friction OS triggers,
-          ClassMode AI empowers Tier 2/3 and vernacular students to turn daily lectures into measurable exam readiness.
+          ClassMode AI helps Tier 2/3 and vernacular students turn daily classes into measurable exam readiness.
         </p>
       </section>
 
@@ -293,5 +732,173 @@
         <span>Built by AJAY</span>
       </footer>
     </main>
+
+    <!-- Interactive Pitch Deck (PPT) Modal -->
+    <div class="modal-backdrop" id="pptModal" aria-hidden="true">
+      <div class="modal-box" role="dialog" aria-modal="true" aria-label="ClassMode AI Pitch Deck">
+        <div class="modal-top">
+          <div class="modal-title" id="pptSlideCounter">ClassMode AI Pitch Deck &bull; Slide 1 / 5</div>
+          <div class="modal-actions">
+            <a
+              class="mini-btn mini-btn-amber"
+              href="https://github.com/oggy-and-the-cockroaches/ClassMode-AI/raw/main/docs/ClassMode_AI_iQOO_Hackathon.pptx"
+            >
+              Download .pptx
+            </a>
+            <button class="mini-btn" id="closePptBtn" type="button">Close (Esc)</button>
+          </div>
+        </div>
+
+        <div class="slide-stage" id="slideStage"></div>
+
+        <div class="modal-bottom">
+          <button class="mini-btn" id="prevSlideBtn" type="button">&larr; Previous</button>
+          <div class="dots" id="slideDots"></div>
+          <button class="mini-btn mini-btn-amber" id="nextSlideBtn" type="button">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Scroll reveal animations
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+      // Built-in 5-Slide Pitch Deck Viewer matching ClassMode_AI_iQOO_Hackathon.pptx
+      const slides = [
+        {
+          eyebrow: "SLIDE 1 / 5 • TITLE & HOOK",
+          heading: "ClassMode AI — Turn Every iQOO Phone into a Classroom & Exam Co-Pilot",
+          cards: [
+            { title: "OS-Level Feature", text: "Triggered from Android Quick Settings Tile + Floating Smart Pill — not just another standalone app." },
+            { title: "Offline + Online", text: "1-tap DND, Hinglish room audio & board OCR in class; Floating Pill overlay on Zoom, Meet & YouTube." },
+            { title: "Exam Co-Pilot", text: "Syllabus RAG unifies lectures + PDFs into an adaptive timetable, ELI5 Tutor & iQOO Office Kit sync." }
+          ]
+        },
+        {
+          eyebrow: "SLIDE 2 / 5 • THE PROBLEM",
+          heading: "Why Standalone EdTech Apps Fail in Real Classrooms",
+          cards: [
+            { title: "01. App-Switching Friction", text: "Students miss board points while typing notes and hesitate to ask doubts in live classes." },
+            { title: "02. Hinglish & Regional Reality", text: "Indian classes blend Hindi, English & regional terms — English-only tools fail to keep up." },
+            { title: "03. Online Fatigue & Scattered PDFs", text: "Students zone out in 2-hour videos and cram blindly from disconnected PDFs & photos." }
+          ]
+        },
+        {
+          eyebrow: "SLIDE 3 / 5 • HOW IT WORKS",
+          heading: "Simple 3-Step Flow: Capture → Index → Master",
+          cards: [
+            { title: "1. Offline Class Mode", text: "Quick Settings Tile enables DND, records Hinglish audio, snaps boards & tags 'Mark Confusion'." },
+            { title: "2. Online Class Overlay", text: "Floating Smart Pill over Zoom/Meet/YT delivers instant 'Catch Me Up' recaps & 2-Q recall checks." },
+            { title: "3. Exam Co-Pilot & Office Kit", text: "Syllabus RAG + Exam Scheduler prioritizes confused topics; ELI5 Tutor & laptop sync via Office Kit." }
+          ]
+        },
+        {
+          eyebrow: "SLIDE 4 / 5 • ARCHITECTURE",
+          heading: "Phone-First OS Layer + Hybrid On-Device & Cloud AI",
+          cards: [
+            { title: "iQOO Phone (Kotlin + Compose)", text: "TileService, SYSTEM_ALERT_WINDOW Pill, MediaProjection, Mic/Camera & On-Device ML Kit OCR (NPU)." },
+            { title: "AI Backend (FastAPI + RAG)", text: "OpenRouter Multimodal AI, PyMuPDF + TF-IDF Syllabus RAG, SQLite & 3 structured agents." },
+            { title: "iQOO Office Kit Bridge", text: "Real-time WebSocket sync of captured notes, confusion marks & revision plans to the laptop." }
+          ]
+        },
+        {
+          eyebrow: "SLIDE 5 / 5 • 30-HOUR EXECUTION & IMPACT",
+          heading: "30-Hour Build Plan & Vernacular Student Impact",
+          cards: [
+            { title: "3-Person 30-Hr Split", text: "Member 1: Android OS & UI | Member 2: FastAPI + RAG Agents | Member 3: On-Device ML + Office Kit." },
+            { title: "Tier 2/3 & Vernacular Ready", text: "Hinglish + ELI5 explanations remove language barriers and classroom hesitation." },
+            { title: "iQOO Rubric Fit", text: "25% Mobile Relevance • 25% AI-Native • 25% 30-Hr Feasibility • 25% Measurable Student Impact." }
+          ]
+        }
+      ];
+
+      let currentSlide = 0;
+      const modal = document.getElementById("pptModal");
+      const stage = document.getElementById("slideStage");
+      const counter = document.getElementById("pptSlideCounter");
+      const dotsWrap = document.getElementById("slideDots");
+
+      function renderSlide() {
+        const s = slides[currentSlide];
+        counter.textContent = `ClassMode AI Pitch Deck • Slide ${currentSlide + 1} / ${slides.length}`;
+        stage.innerHTML = `
+          <div class="slide-eyebrow">${s.eyebrow}</div>
+          <h3 class="slide-heading">${s.heading}</h3>
+          <div class="slide-grid">
+            ${s.cards
+              .map(
+                (c) => `
+              <div class="slide-card">
+                <h4>${c.title}</h4>
+                <p>${c.text}</p>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        `;
+        dotsWrap.innerHTML = slides
+          .map(
+            (_, idx) =>
+              `<button class="dot-ind ${idx === currentSlide ? "active" : ""}" aria-label="Slide ${idx + 1}" onclick="goToSlide(${idx})"></button>`
+          )
+          .join("");
+      }
+
+      window.goToSlide = (idx) => {
+        currentSlide = idx;
+        renderSlide();
+      };
+
+      document.getElementById("openPptBtn").addEventListener("click", () => {
+        currentSlide = 0;
+        renderSlide();
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+      });
+
+      const closeModal = () => {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+      };
+
+      document.getElementById("closePptBtn").addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.getElementById("prevSlideBtn").addEventListener("click", () => {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        renderSlide();
+      });
+
+      document.getElementById("nextSlideBtn").addEventListener("click", () => {
+        currentSlide = (currentSlide + 1) % slides.length;
+        renderSlide();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!modal.classList.contains("open")) return;
+        if (e.key === "Escape") closeModal();
+        if (e.key === "ArrowRight") {
+          currentSlide = (currentSlide + 1) % slides.length;
+          renderSlide();
+        }
+        if (e.key === "ArrowLeft") {
+          currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+          renderSlide();
+        }
+      });
+    </script>
   </body>
 </html>
