@@ -477,51 +477,20 @@
       }
 
       .slide-stage {
-        padding: 32px;
-        min-height: 410px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        border-left: 6px solid var(--amber);
-      }
-
-      .slide-eyebrow {
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        color: var(--amber);
-        margin-bottom: 8px;
-      }
-
-      .slide-heading {
-        font-size: clamp(1.5rem, 3vw, 2.1rem);
-        font-weight: 800;
-        margin: 0 0 18px;
-      }
-
-      .slide-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 14px;
-      }
-
-      .slide-card {
-        background: #1e293b;
-        border: 1px solid #334155;
-        border-radius: 12px;
         padding: 16px;
+        background: #070b14;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
 
-      .slide-card h4 {
-        margin: 0 0 6px;
-        color: var(--cyan);
-        font-size: 15px;
-      }
-
-      .slide-card p {
-        margin: 0;
-        font-size: 13.5px;
-        color: var(--light);
+      .slide-img {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+        border-radius: 10px;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        display: block;
       }
 
       .modal-bottom {
@@ -773,53 +742,13 @@
       );
       document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-      // Built-in 5-Slide Pitch Deck Viewer matching ClassMode_AI_iQOO_Hackathon.pptx
+      // Exact exported slides from ClassMode_AI_iQOO_Hackathon.pptx
       const slides = [
-        {
-          eyebrow: "SLIDE 1 / 5 • TITLE & HOOK",
-          heading: "ClassMode AI — Turn Every iQOO Phone into a Classroom & Exam Co-Pilot",
-          cards: [
-            { title: "OS-Level Feature", text: "Triggered from Android Quick Settings Tile + Floating Smart Pill — not just another standalone app." },
-            { title: "Offline + Online", text: "1-tap DND, Hinglish room audio & board OCR in class; Floating Pill overlay on Zoom, Meet & YouTube." },
-            { title: "Exam Co-Pilot", text: "Syllabus RAG unifies lectures + PDFs into an adaptive timetable, ELI5 Tutor & iQOO Office Kit sync." }
-          ]
-        },
-        {
-          eyebrow: "SLIDE 2 / 5 • THE PROBLEM",
-          heading: "Why Standalone EdTech Apps Fail in Real Classrooms",
-          cards: [
-            { title: "01. App-Switching Friction", text: "Students miss board points while typing notes and hesitate to ask doubts in live classes." },
-            { title: "02. Hinglish & Regional Reality", text: "Indian classes blend Hindi, English & regional terms — English-only tools fail to keep up." },
-            { title: "03. Online Fatigue & Scattered PDFs", text: "Students zone out in 2-hour videos and cram blindly from disconnected PDFs & photos." }
-          ]
-        },
-        {
-          eyebrow: "SLIDE 3 / 5 • HOW IT WORKS",
-          heading: "Simple 3-Step Flow: Capture → Index → Master",
-          cards: [
-            { title: "1. Offline Class Mode", text: "Quick Settings Tile enables DND, records Hinglish audio, snaps boards & tags 'Mark Confusion'." },
-            { title: "2. Online Class Overlay", text: "Floating Smart Pill over Zoom/Meet/YT delivers instant 'Catch Me Up' recaps & 2-Q recall checks." },
-            { title: "3. Exam Co-Pilot & Office Kit", text: "Syllabus RAG + Exam Scheduler prioritizes confused topics; ELI5 Tutor & laptop sync via Office Kit." }
-          ]
-        },
-        {
-          eyebrow: "SLIDE 4 / 5 • ARCHITECTURE",
-          heading: "Phone-First OS Layer + Hybrid On-Device & Cloud AI",
-          cards: [
-            { title: "iQOO Phone (Kotlin + Compose)", text: "TileService, SYSTEM_ALERT_WINDOW Pill, MediaProjection, Mic/Camera & On-Device ML Kit OCR (NPU)." },
-            { title: "AI Backend (FastAPI + RAG)", text: "OpenRouter Multimodal AI, PyMuPDF + TF-IDF Syllabus RAG, SQLite & 3 structured agents." },
-            { title: "iQOO Office Kit Bridge", text: "Real-time WebSocket sync of captured notes, confusion marks & revision plans to the laptop." }
-          ]
-        },
-        {
-          eyebrow: "SLIDE 5 / 5 • 30-HOUR EXECUTION & IMPACT",
-          heading: "30-Hour Build Plan & Vernacular Student Impact",
-          cards: [
-            { title: "3-Person 30-Hr Split", text: "Member 1: Android OS & UI | Member 2: FastAPI + RAG Agents | Member 3: On-Device ML + Office Kit." },
-            { title: "Tier 2/3 & Vernacular Ready", text: "Hinglish + ELI5 explanations remove language barriers and classroom hesitation." },
-            { title: "iQOO Rubric Fit", text: "25% Mobile Relevance • 25% AI-Native • 25% 30-Hr Feasibility • 25% Measurable Student Impact." }
-          ]
-        }
+        "./slides/Slide1.PNG",
+        "./slides/Slide2.PNG",
+        "./slides/Slide3.PNG",
+        "./slides/Slide4.PNG",
+        "./slides/Slide5.PNG"
       ];
 
       let currentSlide = 0;
@@ -829,24 +758,8 @@
       const dotsWrap = document.getElementById("slideDots");
 
       function renderSlide() {
-        const s = slides[currentSlide];
         counter.textContent = `ClassMode AI Pitch Deck • Slide ${currentSlide + 1} / ${slides.length}`;
-        stage.innerHTML = `
-          <div class="slide-eyebrow">${s.eyebrow}</div>
-          <h3 class="slide-heading">${s.heading}</h3>
-          <div class="slide-grid">
-            ${s.cards
-              .map(
-                (c) => `
-              <div class="slide-card">
-                <h4>${c.title}</h4>
-                <p>${c.text}</p>
-              </div>
-            `
-              )
-              .join("")}
-          </div>
-        `;
+        stage.innerHTML = `<img class="slide-img" src="${slides[currentSlide]}" alt="ClassMode AI Slide ${currentSlide + 1}" />`;
         dotsWrap.innerHTML = slides
           .map(
             (_, idx) =>
