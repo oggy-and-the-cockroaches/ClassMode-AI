@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClassMode AI — OS-Level Classroom &amp; Exam Co-Pilot</title>
+    <style>
+      :root {
+        --bg: #0b1120;
+        --surface: #131c31;
+        --surface-alt: #18233d;
+        --border: #263452;
+        --amber: #f59e0b;
+        --cyan: #38bdf8;
+        --emerald: #10b981;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --light: #cbd5e1;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 48px 24px 72px;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: var(--amber);
+        background: rgba(245, 158, 11, 0.12);
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        margin-bottom: 18px;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(2.2rem, 5vw, 3.4rem);
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        font-size: 1.2rem;
+        color: var(--cyan);
+        margin: 0 0 28px;
+        max-width: 760px;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-bottom: 44px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 22px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 0.12s ease, opacity 0.12s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        opacity: 0.94;
+      }
+
+      .btn-ppt {
+        background: var(--amber);
+        color: #0b1120;
+      }
+
+      .btn-repo {
+        background: var(--surface-alt);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+
+      .section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 26px 28px;
+        margin-bottom: 22px;
+      }
+
+      .section h2 {
+        margin: 0 0 12px;
+        font-size: 1.25rem;
+        color: var(--amber);
+      }
+
+      .section p {
+        margin: 0 0 12px;
+        color: var(--light);
+      }
+
+      .section p:last-child {
+        margin-bottom: 0;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+        margin-top: 14px;
+      }
+
+      .card {
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px 18px;
+      }
+
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 1rem;
+        color: var(--cyan);
+      }
+
+      .card p,
+      .card li {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--light);
+      }
+
+      ul {
+        margin: 8px 0 0;
+        padding-left: 20px;
+        color: var(--light);
+      }
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      li strong {
+        color: var(--text);
+      }
+
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.9rem;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <span class="eyebrow">iQOO HACKATHON &bull; SMART EDUCATION</span>
+      <h1>ClassMode AI</h1>
+      <p class="subtitle">
+        An OS-level smartphone feature that turns every iQOO phone into an end-to-end
+        Offline + Online Classroom &amp; Exam Co-Pilot.
+      </p>
+
+      <div class="cta-row">
+        <a
+          class="btn btn-ppt"
+          href="https://github.com/oggy-and-the-cockroaches/ClassMode-AI/raw/main/docs/ClassMode_AI_iQOO_Hackathon.pptx"
+        >
+          Access Pitch Deck (PPT)
+        </a>
+        <a
+          class="btn btn-repo"
+          href="https://github.com/oggy-and-the-cockroaches/ClassMode-AI"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View Project Files (GitHub)
+        </a>
+      </div>
+
+      <section class="section">
+        <h2>1. The Problem &amp; Who Has It</h2>
+        <p>
+          Millions of Indian college and competitive-exam students juggle <strong>offline classrooms</strong>,
+          <strong>online lectures</strong> (Zoom, Google Meet, YouTube), and scattered syllabus PDFs.
+        </p>
+        <p>
+          In offline classes, students hesitate to ask doubts aloud and miss key points while copying fast
+          whiteboards. In online classes, they zone out or drown in 2-hour recordings. Before exams, they have
+          no unified way to turn raw lectures and PDFs into a personalized study schedule and active revision.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>2. What ClassMode AI Does (OS Feature, Not Just an App)</h2>
+        <p>
+          Triggered directly from Android&apos;s <strong>Quick Settings Tile</strong> and a
+          <strong>Floating Smart Pill</strong>, ClassMode AI works across every classroom format:
+        </p>
+        <div class="grid">
+          <div class="card">
+            <h3>Offline Class Mode</h3>
+            <p>
+              1-tap Quick Settings toggle enables Focus/DND, records Hinglish/regional room audio,
+              snaps whiteboards via on-device OCR, lets students tap <em>&ldquo;Mark Confusion&rdquo;</em>
+              discreetly, and builds structured topic notes.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Online Class Overlay</h3>
+            <p>
+              Floats over Zoom, Google Meet, or YouTube&mdash;capturing internal audio and slides via
+              <code>MediaProjection</code> to deliver instant <em>&ldquo;Catch Me Up&rdquo;</em> summaries
+              and 2-question concept checks without switching apps.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Syllabus RAG &amp; Exam Scheduler</h3>
+            <p>
+              Indexes all captured class notes and uploaded PDFs into a unified RAG knowledge base.
+              An Exam Scheduler Agent reads exam dates plus topics marked <em>&ldquo;Confused&rdquo;</em>
+              to build an adaptive daily timetable with OS focus alerts.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Grounded AI Exam Tutor &amp; Office Kit</h3>
+            <p>
+              Teaches weak topics in ELI5 / Hinglish / Standard modes with oral and MCQ drills grounded
+              strictly in the student&apos;s own classes and PDFs, syncing live to their laptop via
+              <strong>iQOO Office Kit</strong>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>3. Phone-First Hardware &amp; OS Capabilities</h2>
+        <ul>
+          <li><strong>Camera:</strong> Captures physical whiteboards, handwritten notes, and exam date-sheets.</li>
+          <li><strong>Voice &amp; System Audio:</strong> Records offline room audio (Mic), online lecture audio (<code>MediaProjection</code>), and powers oral exam drills.</li>
+          <li><strong>OS &amp; Sensors:</strong> Uses Android Quick Settings <code>TileService</code>, <code>SYSTEM_ALERT_WINDOW</code> Floating Pill, DND/Focus mode, and discreet tap triggers.</li>
+          <li><strong>On-Device + Cloud AI:</strong> Google ML Kit / TFLite for local offline OCR &amp; triggers on the iQOO Snapdragon NPU, paired with Cloud Multimodal AI + RAG agents.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>4. Architecture &amp; Tech Stack</h2>
+        <ul>
+          <li><strong>Mobile OS Layer (<code>android/</code>):</strong> Native Android (Kotlin + Jetpack Compose), <code>TileService</code>, <code>FloatingPillService</code>, Google ML Kit Text Recognition, OkHttp.</li>
+          <li><strong>AI &amp; RAG Backend (<code>backend/</code>):</strong> Python FastAPI, Multimodal AI (OpenRouter), PyMuPDF (<code>fitz</code>) + TF-IDF Syllabus RAG, SQLite, WebSockets, <code>pytest</code>.</li>
+          <li><strong>iQOO Office Kit Companion (<code>office-kit-web/</code>):</strong> React + Vite real-time laptop companion dashboard synced over WebSockets.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>5. 30-Hour Hackathon Execution &amp; Impact</h2>
+        <p>
+          Built for a 3-person team in 30 hours: <strong>Member 1</strong> (Android OS Tile, Floating Pill &amp; Compose UI),
+          <strong>Member 2</strong> (FastAPI, PyMuPDF RAG, Summarizer, Scheduler &amp; Tutor Agents), and
+          <strong>Member 3</strong> (On-Device ML Kit OCR, WebSocket Office Kit sync &amp; demo polish).
+        </p>
+        <p>
+          By supporting Hinglish/regional classrooms, ELI5 explanations, and zero-friction OS triggers,
+          ClassMode AI empowers Tier 2/3 and vernacular students to turn daily lectures into measurable exam readiness.
+        </p>
+      </section>
+
+      <footer>
+        <span>ClassMode AI &bull; iQOO Smart Education Hackathon</span>
+        <span>Built by AJAY</span>
+      </footer>
+    </main>
+  </body>
+</html>
