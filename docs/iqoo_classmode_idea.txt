@@ -1,0 +1,40 @@
+PROJECT NAME
+============
+ClassMode AI (OS-Level Classroom & Exam Co-Pilot)
+(Alternatives: iQOO StudyOS / PulseClass OS)
+
+
+YOUR IDEA (UNDER 2K CHARS — READY TO PASTE INTO RESKILLL)
+========================================================
+The Problem & Who Has It:
+Indian college & competitive-exam students juggle offline classes, online lectures (Zoom/Meet/YouTube), and scattered PDFs. In offline classes, they miss points copying boards and hesitate to ask doubts; online, they zone out in long videos. Before exams, they lack a unified way to turn lectures + PDFs into a study plan and active revision.
+
+What ClassMode AI Does (OS Feature, Not Just an App):
+Triggered via Quick Settings Tile & a Floating Smart Pill, ClassMode AI is a classroom-to-exam co-pilot:
+1. Offline Class Mode: Auto-enables DND, records Hinglish/regional audio, snaps whiteboards, lets students tap "Mark Confusion", and builds structured notes.
+2. Online Class Overlay: Floats over Zoom/Meet/YouTube, capturing system audio & slides for instant "Catch Me Up" summaries and 2-question checks.
+3. PDF + Lecture RAG & Exam Scheduler: Indexes notes & PDFs into a syllabus RAG. An Exam Scheduler Agent uses exam dates + "Confused" topics to build an adaptive timetable with OS focus alerts.
+4. AI Exam Tutor: Teaches weak topics (ELI5/Hinglish + oral/MCQ drills) strictly from the student's own classes/PDFs, syncing to laptop via iQOO Office Kit.
+
+What the Phone Does:
+- Camera: Captures whiteboards, handwritten notes, and date-sheets.
+- Voice/Audio: Records room audio (mic), online audio (MediaProjection), and oral drills.
+- OS & Sensors: Quick Settings TileService, Floating Overlay, DND, proximity/tap triggers.
+- On-Device + Cloud AI: On-device ML Kit/TFLite for offline OCR & triggers on iQOO NPU, plus Cloud Multimodal AI + RAG agents.
+
+Tech Stack:
+Kotlin + Jetpack Compose, On-Device ML Kit/Whisper.cpp, Python FastAPI, Multimodal AI (OpenRouter), PyMuPDF + ChromaDB RAG, SQLite/Supabase, WebSockets, iQOO Office Kit.
+
+
+5-SLIDE DECK OUTLINE (FOR "LINK TO YOUR IDEA")
+==============================================
+Slide 1 — Title & Hook: ClassMode AI: Turn Every iQOO Phone into an Offline + Online Classroom & Exam Co-Pilot.
+Slide 2 — The Problem: Why standalone EdTech apps fail in real classrooms (app-switching friction, Hinglish lectures, scattered PDFs, blind exam cramming).
+Slide 3 — How It Works (Offline vs. Online Flow):
+  * Offline Class: Quick Settings Tile -> DND + Mic + Whiteboard Snap + "Mark Confusion" tap.
+  * Online Class: Floating Smart Pill over YouTube/Meet -> "Catch Me Up" + Slide OCR.
+  * Exam Prep: Syllabus RAG -> Adaptive Timetable -> Voice/MCQ Tutor + iQOO Office Kit laptop sync.
+Slide 4 — AI-Native & Phone-First Architecture:
+  * Phone: Kotlin (TileService, SYSTEM_ALERT_WINDOW, MediaProjection, Camera, Mic, On-Device ML Kit).
+  * Backend: Python FastAPI + Multimodal AI (OpenRouter) + ChromaDB RAG + 3 Structured Agents.
+Slide 5 — 24-Hr MVP Scope & Real-World Impact: 3-person build split + impact on Tier 2/3 & vernacular students.

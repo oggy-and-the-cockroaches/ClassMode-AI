@@ -1,0 +1,22 @@
+# Python / Backend
+backend/.venv/
+backend/__pycache__/
+backend/app/__pycache__/
+backend/tests/__pycache__/
+backend/.pytest_cache/
+backend/data/*.db
+backend/.env
+*.pyc
+
+# Node / Web
+office-kit-web/node_modules/
+office-kit-web/dist/
+.DS_Store
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
