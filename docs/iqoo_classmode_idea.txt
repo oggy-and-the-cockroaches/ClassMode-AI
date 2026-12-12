@@ -37,4 +37,4 @@ Slide 3 — How It Works (Offline vs. Online Flow):
 Slide 4 — AI-Native & Phone-First Architecture:
   * Phone: Kotlin (TileService, SYSTEM_ALERT_WINDOW, MediaProjection, Camera, Mic, On-Device ML Kit).
   * Backend: Python FastAPI + Multimodal AI (OpenRouter) + ChromaDB RAG + 3 Structured Agents.
-Slide 5 — 24-Hr MVP Scope & Real-World Impact: 3-person build split + impact on Tier 2/3 & vernacular students.
+Slide 5 — 30-Hr MVP Scope & Real-World Impact: 2-person build split + impact on Tier 2/3 & vernacular students.
